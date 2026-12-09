@@ -49,6 +49,24 @@
         }
       }
     },
+    "email-triage": {
+      "packages": {
+        "codex": {
+          "source": "skills/email-triage",
+          "files": [
+            "SKILL.md",
+            "agents/openai.yaml",
+            "references/classification.md",
+            "references/execution.md",
+            "references/gmail.md",
+            "references/policy.md",
+            "scripts/classify.py",
+            "scripts/journal.py",
+            "scripts/plan.py"
+          ]
+        }
+      }
+    },
     "mac-storage-cleanup": {
       "packages": {
         "codex": {
