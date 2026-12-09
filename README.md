@@ -86,6 +86,33 @@ or install the Claude Code plugin from the repository's `tired-tools`
 marketplace. Released Codex and Claude packages are listed in
 [release usage](docs/releases.md).
 
+## Email Triage
+
+Use `$email-triage` with connected Gmail accounts to review or clean a selected
+mailbox scope. The skill keeps current obligations visible, moves obvious noise
+to Trash, and marks archived messages read. For example, ask
+`$email-triage dry-run for unread inbox mail in my work Gmail`.
+
+The skill uses Gmail's existing connector and Python 3.11+ helpers for inspecting
+normalized evidence, checking plans, journaling state and preparing recovery.
+Store service preferences and account exceptions in the private profile described
+in [policy setup](skills/email-triage/references/policy.md). See the
+[skill](skills/email-triage/SKILL.md) for scope, actions and verification.
+
+Codex discovers the skill from this checkout. For a separate host, install the
+complete `skills/email-triage` directory from a reviewed commit or choose its
+[Codex release archive](docs/releases.md) once available.
+
+In Claude Code, install the `email-triage` plugin from the `tired-tools`
+marketplace (`claude plugin install email-triage@tired-tools --scope user`) or
+the released Claude bundle, and invoke `/email-triage:email-triage`. Cloud
+sessions in this repository load the copy in `.claude/skills/email-triage`
+(`/email-triage`). Claude maps its own Gmail connector tools at run time; if the
+connection is read-only, or there is no shell with Python 3.11+, the skill
+delivers a dry-run plan with Gmail search queries instead of changing mail. The
+plugin and project copies must stay byte-identical to `skills/email-triage`
+(without `agents/`); `tests/test_claude_plugin.py` checks this.
+
 ## Codex Token Audit
 
 Use `$codex-token-audit` to collect and validate a self-contained,

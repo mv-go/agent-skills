@@ -1,0 +1,4 @@
+interface:
+  display_name: "Email Triage"
+  short_description: "Review and organize an explicitly selected mailbox"
+  default_prompt: "Use $email-triage to review the selected email accounts and mailbox scope. For a dry-run, show a grouped plan without changing mail."
