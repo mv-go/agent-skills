@@ -1,0 +1,8 @@
+{
+  "name": "email-triage",
+  "version": "0.0.0",
+  "description": "Review or clean an explicitly selected Gmail mailbox with dry-run plans, verified reversible actions, and a recovery journal.",
+  "author": {
+    "name": "tired-tools"
+  }
+}

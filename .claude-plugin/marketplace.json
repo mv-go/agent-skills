@@ -14,6 +14,11 @@
       "name": "repo-cleanup",
       "source": "./plugins/repo-cleanup",
       "description": "Audit or implement repository documentation and structure cleanup."
+    },
+    {
+      "name": "email-triage",
+      "source": "./plugins/email-triage",
+      "description": "Review or clean an explicitly selected Gmail mailbox with dry-run plans and verified reversible actions."
     }
   ]
 }

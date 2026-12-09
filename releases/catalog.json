@@ -61,8 +61,24 @@
             "references/gmail.md",
             "references/policy.md",
             "scripts/classify.py",
+            "scripts/inventory.py",
             "scripts/journal.py",
             "scripts/plan.py"
+          ]
+        },
+        "claude": {
+          "source": "plugins/email-triage",
+          "files": [
+            ".claude-plugin/plugin.json",
+            "skills/email-triage/SKILL.md",
+            "skills/email-triage/references/classification.md",
+            "skills/email-triage/references/execution.md",
+            "skills/email-triage/references/gmail.md",
+            "skills/email-triage/references/policy.md",
+            "skills/email-triage/scripts/classify.py",
+            "skills/email-triage/scripts/inventory.py",
+            "skills/email-triage/scripts/journal.py",
+            "skills/email-triage/scripts/plan.py"
           ]
         }
       }

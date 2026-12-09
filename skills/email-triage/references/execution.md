@@ -1,6 +1,6 @@
 # Execute, verify and restore a run
 
-Run the scripts with Python 3.11+ on Linux or macOS from the skill directory. They only process JSON and the journal. Codex invokes the provider tools using the evidence and the plan. Small connector calls and case-by-case semantic interpretation remain available when a large batch would obscure evidence.
+Run the scripts with Python 3.11+ on Linux or macOS from the skill directory. They only process JSON and the journal. The agent invokes the provider tools mapped in [Gmail](gmail.md) using the evidence and the plan. Without a shell or Python, work in dry-run only. Small connector calls and case-by-case semantic interpretation remain available when a large batch would obscure evidence.
 
 ## Check the plan
 

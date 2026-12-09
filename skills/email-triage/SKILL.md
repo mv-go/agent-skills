@@ -7,7 +7,7 @@ description: Review, clean up, or sort an explicitly selected mailbox. Use for e
 
 Use the current user's request and an approved profile. An explicit cleanup request with a resolved scope authorizes confident reversible actions within that scope. A request to inspect, report, preview, or test means dry-run. Evaluate meaning, obligations, and useful history. A zero unread count has no priority over keeping useful mail.
 
-Read [classification](references/classification.md) for semantic judgment, [policy](references/policy.md) for private preferences and rule approval, and [Gmail](references/gmail.md) for the connector. Read [execution](references/execution.md) before planning, writing, resuming, or restoring.
+Read [classification](references/classification.md) for semantic judgment, [policy](references/policy.md) for private preferences and rule approval, and [Gmail](references/gmail.md) to map the connector tools of the current host (Codex or Claude). If the host cannot modify labels or Trash, or cannot run the Python helpers, the run is a dry-run: say so once and deliver the plan. Read [execution](references/execution.md) before planning, writing, resuming, or restoring.
 
 ## 1. Resolve the scope
 
@@ -17,7 +17,7 @@ Load the approved private policy. Keep a common policy with narrower per-account
 
 ## 2. Inventory first
 
-For each account capture provider counters and freeze the search and time bounds. Follow every page token with the same account and query, deduplicate by account and immutable message ID, and record search completeness. Collect all selected accounts before any mailbox write. Resolve truncated, repeated-token or failed pages before applying a plan. An empty complete selection needs no action. New arrivals can be reported or included in a new inventory.
+For each account capture provider counters and freeze the search and time bounds. Follow every page token with the same account and query, deduplicate by account and immutable message ID, and record search completeness. Without Code Mode, validate the recorded pages with `scripts/inventory.py`. Collect all selected accounts before any mailbox write. Resolve truncated, repeated-token or failed pages before applying a plan. An empty complete selection needs no action. New arrivals can be reported or included in a new inventory.
 
 Collect metadata, labels, dates, sender, snippet, thread reference and attachment presence. Use targeted full-message and thread reads where needed to identify sender, purpose, object or state. For aliases and forwarding, distinguish the actual sender, relay and recipient using the provider headers and corroborated context. A quoted sender or display name alone is weak evidence.
 

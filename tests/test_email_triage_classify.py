@@ -120,6 +120,15 @@ class ClassificationTests(unittest.TestCase):
             reversal = msg('reversal', kind, object=obj, occurred_at='2026-01-03T00:00:00Z', target=False)
             self.assertEqual(decisions(failed, paid, reversal)['failed']['action'], 'KEEP', kind)
 
+    def test_unsuccessful_confirmation_neither_settles_nor_archives(self):
+        obj = {'type': 'invoice', 'provider': 'P', 'invoice_id': '1'}
+        invoice = msg('invoice', 'invoice', object=obj, occurred_at='2026-01-01T00:00:00Z')
+        for status in ('pending', 'failed', 'reversed'):
+            paid = msg('paid', 'payment_confirmation', status=status, object=obj, occurred_at='2026-01-02T00:00:00Z')
+            result = decisions(invoice, paid)
+            self.assertEqual(result['invoice']['action'], 'KEEP', status)
+            self.assertEqual(result['paid']['action'], 'KEEP', status)
+
     def test_cli_json(self):
         p = subprocess.run([sys.executable, str(SCRIPT)], input=json.dumps({'messages': [msg('x', 'receipt')]}), text=True, capture_output=True, check=True)
         self.assertEqual(json.loads(p.stdout)['decisions'][0]['action'], 'ARCHIVE')

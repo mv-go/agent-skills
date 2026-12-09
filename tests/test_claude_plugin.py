@@ -67,6 +67,22 @@ class ClaudePluginPackagingTests(unittest.TestCase):
                 self.assertEqual((plugin / relative).read_bytes(), (project / relative).read_bytes(),
                                  f"copy with: cp -r {plugin.relative_to(ROOT)} .claude/skills/")
 
+    def test_email_triage_claude_copies_match_codex_source(self):
+        # One host-neutral skill; Claude gets byte-identical copies without Codex agent metadata.
+        source = ROOT / "skills/email-triage"
+        expected = sorted(p.relative_to(source) for p in source.rglob("*")
+                          if p.is_file() and p.relative_to(source).parts[0] != "agents"
+                          and "__pycache__" not in p.parts)
+        for copy in (ROOT / "plugins/email-triage/skills/email-triage", ROOT / ".claude/skills/email-triage"):
+            with self.subTest(copy=str(copy.relative_to(ROOT))):
+                files = sorted(p.relative_to(copy) for p in copy.rglob("*")
+                               if p.is_file() and "__pycache__" not in p.parts)
+                self.assertEqual(expected, files)
+                for relative in expected:
+                    self.assertEqual((source / relative).read_bytes(), (copy / relative).read_bytes(),
+                                     f"{relative}: refresh with cp -r {source.relative_to(ROOT)}/"
+                                     f"{{SKILL.md,references,scripts}} {copy.relative_to(ROOT)}/")
+
     def test_swarm_skill_is_model_visible_but_explicit_only(self):
         # disable-model-invocation hides the skill from Claude, so naming the
         # scheme in plain text would not work; the description keeps it opt-in.

@@ -26,6 +26,8 @@ OBJECT_KEYS = {
 }
 NOISE = {"advertisement", "marketing", "job_digest", "social_noise", "expired_code", "obsolete_technical"}
 HISTORY = {"receipt", "payment_confirmation", "completed_order_document", "closed_ticket", "completed_correspondence", "processed_information", "resolved_security"}
+# States that keep a payment or history record open.
+OPEN_STATES = {"reopened", "unpaid", "reversed", "refunded", "chargeback", "action_required", "failed", "pending"}
 PROTECTED = {"finance", "tax", "legal", "medical", "insurance", "personal", "security", "identity", "infrastructure", "invoice", "contract", "important_attachment"}
 
 
@@ -101,17 +103,19 @@ def classify(messages):
             reason = "DUPLICATE_IDENTITY"
         elif kind in {"personal_message", "recruiter_message", "interview", "application_reply", "claim", "return", "warranty"} or status in {"open_claim", "action_required", "suspicious"}:
             reason, category = "ACTIVE_COMMUNICATION", "COMMUNICATION"
-        elif kind in HISTORY:
+        elif kind in HISTORY and status not in OPEN_STATES:
             action, reason, category = "ARCHIVE", "COMPLETED_HISTORY", "HISTORY"
         elif kind in NOISE and not protected:
             action, reason, category = "DELETE", "ROUTINE_NOISE", "NOISE"
         elif kind in {"invoice", "payment_failure", "payment_reminder"}:
             category = "PAYMENT"
-            matches = [x for x in group if x.get("kind") == "payment_confirmation" and later(m, x) and compatible_payment(m, x)]
+            # The confirmation itself must not report a failed, pending or reversed payment.
+            matches = [x for x in group if x.get("kind") == "payment_confirmation" and x.get("status") not in OPEN_STATES
+                       and later(m, x) and compatible_payment(m, x)]
             # A later reversal or renewed obligation invalidates the earlier success.
             contradicting_kinds = {"payment_reversal", "refund", "chargeback", "invoice_reopened", "payment_failure", "payment_reminder", "invoice"}
             matches = [x for x in matches if not any(
-                (later(x, y) or timestamp(y) is None) and (y.get("kind") in contradicting_kinds or y.get("status") in {"reopened", "unpaid", "reversed", "refunded", "chargeback", "action_required"})
+                (later(x, y) or timestamp(y) is None) and (y.get("kind") in contradicting_kinds or y.get("status") in OPEN_STATES)
                 for y in group
             )]
             if matches:
