@@ -1,14 +1,17 @@
 ---
 name: budget-aware-swarm
 description: >-
-  Use when the user explicitly invokes $budget-aware-swarm or says
-  “следуй схеме работы Budget-Aware Swarm”. Applies
-  only to that named scheme, not generic coding tasks.
+  Activate when the user explicitly invokes $budget-aware-swarm or says
+  “следуй схеме работы Budget-Aware Swarm”. Continue across tasks in the same chat until the user explicitly turns it off.
 ---
 
 # Budget-Aware Swarm
 
-Use this skill only when the user explicitly names the Budget-Aware Swarm scheme.
+Once activated, apply the scheme to every subsequent request in the same chat,
+including unrelated tasks, until the user explicitly asks to turn it off.
+Carry the latest activation or deactivation into handoffs and context summaries.
+A fresh chat requires its own explicit invocation.
+
 This is a self-contained policy for Codex-native subagents. The installed skill
 package contains the routing matrix, budgets, escalation rules and runtime
 reference needed to use the scheme. Apply this bundled policy and explicit

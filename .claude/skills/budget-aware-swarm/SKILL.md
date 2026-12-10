@@ -1,11 +1,11 @@
 ---
 name: budget-aware-swarm
 description: >-
-  Use only when the user explicitly invokes /budget-aware-swarm or
+  Activate only when the user explicitly invokes /budget-aware-swarm or
   /budget-aware-swarm:budget-aware-swarm, or names the Budget-Aware Swarm
   scheme in their request. Never select it on your own initiative, even for
-  tasks that seem to benefit from parallel work or subagents. Applies only to
-  that named scheme.
+  tasks that seem to benefit from parallel work or subagents. Continue across tasks
+  in the same chat until the user explicitly turns it off.
 argument-hint: '[task]'
 ---
 
@@ -15,8 +15,10 @@ Run this workflow only after explicit user invocation: the slash command or
 the user naming the Budget-Aware Swarm scheme. Treat `$ARGUMENTS` as
 the task. If it is empty, continue the clear task already in the conversation;
 otherwise ask what task to swarm. This coordinator skill runs in the main
-conversation. Its policy applies through completion of this task and its
-descendants, not to unrelated work.
+conversation. Once activated, apply the scheme to every subsequent request in the same chat,
+including unrelated tasks, until the user explicitly asks to turn it off.
+Carry the latest activation or deactivation into handoffs and context summaries.
+A fresh chat requires its own explicit invocation.
 
 Apply the scheme directly to the user's actual task after the root gate.
 Choose useful parallel work from that task; no separate demonstration or

@@ -90,7 +90,7 @@ class ClaudePluginPackagingTests(unittest.TestCase):
         frontmatter = text.split("---", 2)[1]
         self.assertNotIn("disable-model-invocation", frontmatter)
         description = " ".join(frontmatter.split("description:", 1)[1].split("argument-hint:", 1)[0].split())
-        for phrase in ("Use only when the user explicitly invokes /budget-aware-swarm",
+        for phrase in ("Activate only when the user explicitly invokes /budget-aware-swarm",
                        "names the Budget-Aware Swarm scheme", "Never select it on your own initiative"):
             with self.subTest(phrase=phrase):
                 self.assertIn(phrase, description)

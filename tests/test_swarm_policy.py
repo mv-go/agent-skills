@@ -123,6 +123,14 @@ class OpenTreeModel:
 
 
 class InstructionPolicyTests(unittest.TestCase):
+    def test_activation_lasts_until_explicit_opt_out_in_each_chat(self):
+        plugin = Path(__file__).parents[1] / "plugins/budget-aware-swarm/skills/budget-aware-swarm/SKILL.md"
+        for source in (SKILL, plugin):
+            with self.subTest(source=source):
+                instructions = " ".join(source.read_text().split())
+                self.assertIn("including unrelated tasks, until the user explicitly asks to turn it off", instructions)
+                self.assertIn("A fresh chat requires its own explicit invocation", instructions)
+
     @classmethod
     def setUpClass(cls):
         cls.policy, cls.skill = policy_from_skill()
