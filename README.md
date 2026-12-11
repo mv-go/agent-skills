@@ -51,6 +51,13 @@ Cloud sessions do not install plugins, so the same skill is also committed in
 `.claude/skills/budget-aware-swarm` (invoke `/budget-aware-swarm <task>`).
 Without nested subagents it runs flat and Haiku-first; see the guide.
 
+The plugin also ships the opt-in Strict mode,
+`/budget-aware-swarm:budget-aware-swarm-strict <task>` (in cloud sessions
+`/budget-aware-swarm-strict`, from `.claude/skills/budget-aware-swarm-strict`).
+It applies the same routing and budgets, keeps architecture, coordination and
+acceptance at the Opus root, and gives substantive execution, integration and
+fixes to workers; see [Budget-Aware Swarm Strict](#budget-aware-swarm-strict).
+
 ## Mac Storage Cleanup
 
 Use `$mac-storage-cleanup` for periodic local Mac storage maintenance. This
@@ -199,3 +206,6 @@ Strict reads the installed base policy, including its Astra and Sol routing,
 budget rules and host requirements. The Codex all-skills archive contains both
 packages. For source development this checkout exposes both skills through
 `.agents/skills`. See the [Strict instructions](skills/budget-aware-swarm-strict/SKILL.md).
+In Claude Code, Strict is a second skill of the `budget-aware-swarm` plugin and
+reads the base skill next to it; see the
+[Claude Strict instructions](plugins/budget-aware-swarm/skills/budget-aware-swarm-strict/SKILL.md).

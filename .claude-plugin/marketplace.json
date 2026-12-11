@@ -8,7 +8,7 @@
     {
       "name": "budget-aware-swarm",
       "source": "./plugins/budget-aware-swarm",
-      "description": "Explicit Budget-Aware Swarm orchestration for Claude Code with Opus, Sonnet, and Haiku workers."
+      "description": "Explicit Budget-Aware Swarm orchestration for Claude Code with Opus, Sonnet, and Haiku workers, plus an opt-in Strict coordination mode."
     },
     {
       "name": "repo-cleanup",
