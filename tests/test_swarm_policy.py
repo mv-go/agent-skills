@@ -340,6 +340,22 @@ class InstructionPolicyTests(unittest.TestCase):
         self.assertNotRegex(self.skill, r"at most 6 child spawns total")
         self.assertNotRegex(self.skill, r"depth 3 below root")
 
+    def test_codex_strict_mode_is_explicit_and_built_on_the_installed_base(self):
+        strict = SKILL.parents[1] / "budget-aware-swarm-strict"
+        metadata = (strict / "agents/openai.yaml").read_text()
+        self.assertIn("allow_implicit_invocation: false", metadata)
+        text = " ".join((strict / "SKILL.md").read_text().split())
+        for phrase in ("installed `budget-aware-swarm` as its base",
+                       "Strict replaces the base's decisions about when the chat root does work itself",
+                       "Even a one-line correction to a delegated unit goes back to a worker",
+                       "The root may take over only the blocked unit",
+                       "Ask whether to proceed outside Strict for this task"):
+            with self.subTest(phrase=phrase):
+                self.assertIn(phrase, text)
+        catalog = json.loads((SKILL.parents[2] / "releases/catalog.json").read_text())
+        package = catalog["skills"]["budget-aware-swarm-strict"]["packages"]["codex"]
+        self.assertEqual(package["files"], ["SKILL.md", "agents/openai.yaml"])
+
     def test_policy_does_not_bootstrap_from_an_external_service(self):
         # Routing must remain available with only the installed package + runtime.
         metadata = (SKILL.parent / "agents/openai.yaml").read_text()

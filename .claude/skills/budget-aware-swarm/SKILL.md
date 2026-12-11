@@ -19,6 +19,8 @@ conversation. Once activated, apply the scheme to every subsequent request in th
 including unrelated tasks, until the user explicitly asks to turn it off.
 Carry the latest activation or deactivation into handoffs and context summaries.
 A fresh chat requires its own explicit invocation.
+If the user invoked or named Budget-Aware Swarm Strict, follow the
+`budget-aware-swarm-strict` skill instead; it applies this policy as its base.
 
 Apply the scheme directly to the user's actual task after the root gate.
 Choose useful parallel work from that task; no separate demonstration or
