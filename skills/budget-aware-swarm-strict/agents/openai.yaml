@@ -1,0 +1,6 @@
+interface:
+  display_name: "Budget-Aware Swarm Strict"
+  short_description: "Coordinate and accept delegated Swarm work"
+  default_prompt: "Use $budget-aware-swarm-strict to coordinate this chat's tasks and delegate substantive execution."
+policy:
+  allow_implicit_invocation: false

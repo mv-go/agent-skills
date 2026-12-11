@@ -183,3 +183,19 @@ python3 scripts/install.py rollback
 Rollback restores original bytes/modes and removes only the owned symlink. If later edits exist, it refuses to overwrite them; `verify` can still pass when only unrelated settings changed. Private originals remain under `~/.local/state/budget-aware-swarm/` (directory0700, backups0600); never commit them. Unsupported config shapes and foreign symlink/file collisions fail before mutation.
 
 Run deterministic tests with `python3 -m unittest discover -s tests -v`. See [Cloud procedure](docs/cloud.md). The skill uses native collaboration; model-pair limits and WikiLayer read-only rules for children are instruction-level boundaries, not technical permission isolation. V2 has no lifetime spawn limit or fixed depth ceiling.
+
+## Budget-Aware Swarm Strict
+
+Invoke `$budget-aware-swarm-strict` in Codex to keep architecture,
+coordination, and acceptance with the chat root. The root handles obvious
+local tasks directly and delegates substantive investigation, execution,
+integration, and fixes. Workers can coordinate their own bounded units within
+the existing Swarm matrix and runtime limits. If delegation is unavailable
+for the task, the root asks before switching execution modes.
+
+Strict stays active in the chat until explicitly switched off or replaced with
+ordinary Budget-Aware Swarm. Install both Codex skills in the same environment.
+Strict reads the installed base policy, including its Astra and Sol routing,
+budget rules and host requirements. The Codex all-skills archive contains both
+packages. For source development this checkout exposes both skills through
+`.agents/skills`. See the [Strict instructions](skills/budget-aware-swarm-strict/SKILL.md).

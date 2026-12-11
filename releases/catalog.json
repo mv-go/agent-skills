@@ -27,6 +27,17 @@
         }
       }
     },
+    "budget-aware-swarm-strict": {
+      "packages": {
+        "codex": {
+          "source": "skills/budget-aware-swarm-strict",
+          "files": [
+            "SKILL.md",
+            "agents/openai.yaml"
+          ]
+        }
+      }
+    },
     "codex-token-audit": {
       "packages": {
         "codex": {
