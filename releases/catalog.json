@@ -21,6 +21,7 @@
             "agents/swarm-haiku.md",
             "agents/swarm-opus.md",
             "agents/swarm-sonnet.md",
+            "skills/budget-aware-swarm-strict/SKILL.md",
             "skills/budget-aware-swarm/SKILL.md",
             "skills/budget-aware-swarm/references/runtime.md"
           ]

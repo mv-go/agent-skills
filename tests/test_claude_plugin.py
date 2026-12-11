@@ -57,15 +57,16 @@ class ClaudePluginPackagingTests(unittest.TestCase):
 
     def test_cloud_project_skill_matches_plugin_skill(self):
         # Cloud sessions load .claude/skills from the clone but do not install plugins.
-        plugin = ROOT / "plugins/budget-aware-swarm/skills/budget-aware-swarm"
-        project = ROOT / ".claude/skills/budget-aware-swarm"
-        plugin_files = sorted(p.relative_to(plugin) for p in plugin.rglob("*") if p.is_file())
-        project_files = sorted(p.relative_to(project) for p in project.rglob("*") if p.is_file())
-        self.assertEqual(plugin_files, project_files)
-        for relative in plugin_files:
-            with self.subTest(file=str(relative)):
-                self.assertEqual((plugin / relative).read_bytes(), (project / relative).read_bytes(),
-                                 f"copy with: cp -r {plugin.relative_to(ROOT)} .claude/skills/")
+        for skill in ("budget-aware-swarm", "budget-aware-swarm-strict"):
+            plugin = ROOT / "plugins/budget-aware-swarm/skills" / skill
+            project = ROOT / ".claude/skills" / skill
+            plugin_files = sorted(p.relative_to(plugin) for p in plugin.rglob("*") if p.is_file())
+            project_files = sorted(p.relative_to(project) for p in project.rglob("*") if p.is_file())
+            self.assertEqual(plugin_files, project_files, skill)
+            for relative in plugin_files:
+                with self.subTest(skill=skill, file=str(relative)):
+                    self.assertEqual((plugin / relative).read_bytes(), (project / relative).read_bytes(),
+                                     f"copy with: cp -r {plugin.relative_to(ROOT)} .claude/skills/")
 
     def test_email_triage_claude_copies_match_codex_source(self):
         # One host-neutral skill; Claude gets byte-identical copies without Codex agent metadata.
@@ -104,6 +105,50 @@ class ClaudePluginPackagingTests(unittest.TestCase):
         haiku = (ROOT / "plugins/budget-aware-swarm/agents/swarm-haiku.md").read_text()
         self.assertIn("leaf contract", haiku)
         self.assertIn("100K", haiku)
+
+    def test_strict_skill_is_explicit_only_and_reuses_the_base_policy(self):
+        strict = ROOT / "plugins/budget-aware-swarm/skills/budget-aware-swarm-strict/SKILL.md"
+        text = strict.read_text()
+        frontmatter = text.split("---", 2)[1]
+        self.assertNotIn("disable-model-invocation", frontmatter)
+        description = " ".join(frontmatter.split("description:", 1)[1].split("argument-hint:", 1)[0].split())
+        for phrase in ("Activate only when the user explicitly invokes /budget-aware-swarm-strict",
+                       "/budget-aware-swarm:budget-aware-swarm-strict",
+                       "names Budget-Aware Swarm Strict", "Never select it on your own initiative"):
+            with self.subTest(phrase=phrase):
+                self.assertIn(phrase, description)
+        # The base skill and its runtime reference ship in the same plugin and cloud copy.
+        for link in ("../budget-aware-swarm/SKILL.md", "../budget-aware-swarm/references/runtime.md"):
+            with self.subTest(link=link):
+                self.assertIn(f"]({link})", text)
+                self.assertTrue((strict.parent / link).resolve().is_file())
+        base = (ROOT / "plugins/budget-aware-swarm/skills/budget-aware-swarm/SKILL.md").read_text()
+        self.assertIn("follow the\n`budget-aware-swarm-strict` skill instead", base)
+
+    def test_strict_skill_keeps_root_role_recovery_and_blocker_rules(self):
+        text = " ".join((ROOT / "plugins/budget-aware-swarm/skills/budget-aware-swarm-strict/SKILL.md")
+                        .read_text().split())
+        for phrase in (
+                "An explicit one-line setting change qualifies",
+                "delegate, even when the final change is one line",
+                "Give sequential work to one worker",
+                "A correction to a delegated unit, even one line, goes back to the worker that owns the unit",
+                "Haiku remains a leaf",
+                "Flat mode",
+                "Haiku, then Sonnet, then Opus at Low",
+                "take over only the blocked unit",
+                "tell the user what the root completed and why",
+                "Active workers and recoverable slot shortages are not blockers",
+                "Ask whether to proceed outside Strict for this task",
+                "wait for an explicit answer before doing substantive work directly"):
+            with self.subTest(phrase=phrase):
+                self.assertIn(phrase, text)
+
+    def test_strict_skill_ships_in_the_released_claude_plugin(self):
+        catalog = json.loads((ROOT / "releases/catalog.json").read_text())
+        files = catalog["skills"]["budget-aware-swarm"]["packages"]["claude"]["files"]
+        self.assertIn("skills/budget-aware-swarm-strict/SKILL.md", files)
+        self.assertNotIn("claude", catalog["skills"]["budget-aware-swarm-strict"]["packages"])
 
 
 if __name__ == "__main__":
