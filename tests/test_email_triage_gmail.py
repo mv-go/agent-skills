@@ -6,7 +6,7 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-REFERENCE = ROOT / "skills/email-triage/references/gmail.md"
+REFERENCE = ROOT / "skills/email-triage/references/gmail-codex.md"
 
 
 class GmailInventoryCodeModeTests(unittest.TestCase):
