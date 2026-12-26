@@ -107,6 +107,8 @@
             "SKILL.md",
             "agents/openai.yaml",
             "references/cleanup-boundaries.md",
+            "references/project-cleanup.md",
+            "scripts/project_review.py",
             "scripts/storage_inventory.py"
           ]
         }

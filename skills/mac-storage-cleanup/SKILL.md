@@ -1,6 +1,7 @@
 ---
 name: mac-storage-cleanup
 description: >-
+  Audit scattered Mac project folders, Codex and Claude sessions and Git worktrees.
   Audit local macOS disk usage and perform periodic cleanup of reviewed,
   regenerable caches, using saved local retention decisions and before/after
   measurements. Use for Mac storage audits and cleanup requests; distinguish
@@ -115,6 +116,12 @@ or starts/stops Docker.** This is an instruction boundary, not a sandbox.
 5. Distinguish reproducible caches from installed runtimes, source datasets,
    generated work still needed, backups and app/account state. A directory named
    `.local`, `cache`, `artifacts`, or `node_modules` is not proof of disposability.
+
+## Project organization
+
+For project clutter, follow [the project and session review](references/project-cleanup.md)
+after the protected inventory. Keep this pass read-only unless the user requests
+organization. Cache approval never extends to worktrees, chats or project files.
 
 ## Clean and verify
 
