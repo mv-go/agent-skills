@@ -75,6 +75,10 @@ separately. A size/audit question stays read-only. Host-specific retention and
 deferred decisions live privately under `~/.local/state/mac-storage-cleanup/`,
 so another run need not search old chats or commit a personal inventory.
 
+For scattered folders, Codex or Claude chats and linked worktrees, request a
+[project review](skills/mac-storage-cleanup/references/project-cleanup.md).
+The report is read-only. Ask separately for the moves or cleanup you want.
+
 Install the [released Codex archive](docs/releases.md) for `mac-storage-cleanup`. For source development, use the
 built-in `skill-installer`, repository `mv-go/agent-skills`, path
 `skills/mac-storage-cleanup`, at a reviewed commit. The existing `scripts/install.py` still manages Swarm only. The new skill
